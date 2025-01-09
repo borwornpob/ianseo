@@ -11,7 +11,7 @@ services:
         volumes:
             - web-dir:/opt/ianseo
         ports:
-            - "80:80"
+            - "5678:80"
         restart:
             unless-stopped
         env_file:
