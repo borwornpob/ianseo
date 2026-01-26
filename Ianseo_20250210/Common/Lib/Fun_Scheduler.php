@@ -943,7 +943,7 @@ Class Scheduler {
 											$lnk=$Item->Text.': '.$Item->Events;
 											$Join=(($Item->ElimType==3 or $Item->ElimType==4) ? 'LEFT' : 'INNER');
 											$Class='';
-											if($this->Finalists or $Type=='SET') { // && $Item->Session<=1) {
+											if(($this->Finalists or $Type=='SET') and strlen($Item->Session)) { // && $Item->Session<=1) {
 												// Bronze or Gold Finals
 												if($Item->Type=='I') {
 													$SQL="select distinct concat(upper(e1.EnFirstname), ' ', e1.EnName, ' (', c1.CoCode, ')') LeftSide,
