@@ -29,7 +29,7 @@ services:
         image:
             mariadb:10.5-focal
         volumes:
-            - ./data/mysql:/var/lib/mysql
+            - db-data:/var/lib/mysql
         ports:
             - "3306:3306"
         restart:
@@ -39,6 +39,9 @@ services:
         networks:
             ianseo-local:
                 # ipv4_address: 172.20.0.20
+
+volumes:
+    db-data:
 
 networks:
 
