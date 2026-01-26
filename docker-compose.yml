@@ -10,6 +10,8 @@ services:
             pj1004/ianseo:php8.2
         volumes:
             - ./Ianseo_20250210:/opt/ianseo
+        command: >
+            bash -c "chown -R www-data:www-data /opt/ianseo && /opt/start.sh"
         ports:
             - "5678:80"
         restart:
