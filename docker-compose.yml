@@ -11,7 +11,7 @@ services:
         volumes:
             - ./Ianseo_20250210:/opt/ianseo
         command: >
-            bash -c "chown -R www-data:www-data /opt/ianseo && /opt/start.sh"
+            bash -c "chmod 777 /opt/ianseo && chmod -R 777 /opt/ianseo/Common && /opt/start.sh"
         ports:
             - "5678:80"
         restart:
