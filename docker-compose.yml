@@ -9,7 +9,7 @@ services:
         image:
             pj1004/ianseo:php8.2
         volumes:
-            - web-dir:/opt/ianseo
+            - ./Ianseo_20250210:/opt/ianseo
         ports:
             - "5678:80"
         restart:
@@ -41,9 +41,6 @@ services:
 volumes:
 
     db-dir:
-        external: false
-
-    web-dir:
         external: false
 
 networks:
