@@ -3,3 +3,6 @@
 .DS_Store
 **Thumbs.db
 #**.env
+
+# Database data directory
+data/
