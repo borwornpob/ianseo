@@ -1883,6 +1883,18 @@ function getFonts($Type='All') {
         }
     }
 
+    // Custom fonts in Modules/Custom/fonts/ - survives Ianseo updates
+    if($Type=='A' or $Type=='E') {
+        foreach(glob($CFG->INCLUDE_PATH.'/Modules/Custom/fonts/*.ttf') as $f) {
+            $ff=new FontInfo($f);
+            $aFonts[basename($f)]=['name'=>ucfirst($ff->getFontName()), 'file'=>$f, 'type'=>'C'];
+        }
+        foreach(glob($CFG->INCLUDE_PATH.'/Modules/Custom/fonts/*.otf') as $f) {
+            $ff=new FontInfo($f);
+            $aFonts[basename($f)]=['name'=>ucfirst($ff->getFontName()), 'file'=>$f, 'type'=>'C'];
+        }
+    }
+
     uasort($aFonts, function($a, $b) {
         return $a['name'] <=> $b['name'];
     });

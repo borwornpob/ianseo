@@ -4,14 +4,11 @@ services:
 
     web:
         container_name: web
-        # build:
-        #     context: ./services/apache-web
-        image:
-            pj1004/ianseo:php8.2
-        volumes:
-            - ./Ianseo_20250210:/opt/ianseo
-        command: >
-            bash -c "chmod -R 777 /opt/ianseo && /opt/start.sh"
+        build:
+            context: .
+            dockerfile: ./services/apache-web/Dockerfile
+        # image:
+        #     pj1004/ianseo:php8.2
         ports:
             - "5678:80"
         restart:

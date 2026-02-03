@@ -173,16 +173,47 @@ if(ProgramRelease!='HEAD') {
     $DATA->status .= '<div>' . get_text('Deleting', 'Install') . ':... ';
     writeStatusFile($UpdateFile, $DATA);
 
+    // Patterns to protect from deletion (custom fonts, etc.)
+    $protectedPatterns = array(
+        'Modules/Custom/',           // Custom modules folder
+        'Common/tcpdf/fonts/prompt', // Thai Google Font - Prompt
+        'Common/tcpdf/fonts/mitr',   // Thai Google Font - Mitr
+        'Common/tcpdf/fonts/niramit',// Thai Google Font - Niramit
+        'Common/tcpdf/fonts/pattaya',// Thai Google Font - Pattaya
+    );
+
     foreach ($NewIanseo->ToDelete as $file) {
-        unlink($CFG->INCLUDE_PATH . '/' . $file);
-        $DATA->status .= '<br/>' . $file;
-        writeStatusFile($UpdateFile, $DATA);
+        // Check if file is protected
+        $isProtected = false;
+        foreach ($protectedPatterns as $pattern) {
+            if (strpos($file, $pattern) !== false) {
+                $isProtected = true;
+                $DATA->status .= '<br/><i>Skipped (protected): ' . $file . '</i>';
+                writeStatusFile($UpdateFile, $DATA);
+                break;
+            }
+        }
+        if (!$isProtected) {
+            unlink($CFG->INCLUDE_PATH . '/' . $file);
+            $DATA->status .= '<br/>' . $file;
+            writeStatusFile($UpdateFile, $DATA);
+        }
     }
     rsort($NewIanseo->DirToDelete);
     foreach ($NewIanseo->DirToDelete as $file) {
-        rmdir($CFG->INCLUDE_PATH . '/' . $file);
-        $DATA->status .= '<br/>' . $file;
-        writeStatusFile($UpdateFile, $DATA);
+        // Check if directory is protected
+        $isProtected = false;
+        foreach ($protectedPatterns as $pattern) {
+            if (strpos($file, $pattern) !== false) {
+                $isProtected = true;
+                break;
+            }
+        }
+        if (!$isProtected) {
+            rmdir($CFG->INCLUDE_PATH . '/' . $file);
+            $DATA->status .= '<br/>' . $file;
+            writeStatusFile($UpdateFile, $DATA);
+        }
     }
     $DATA->status .= '<br>' . get_text('Done', 'Install') . '</div>';
     writeStatusFile($UpdateFile, $DATA);

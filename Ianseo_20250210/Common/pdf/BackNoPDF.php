@@ -49,20 +49,20 @@ class BackNoPDF extends IanseoPdf {
 		$this->RotY = $this->RowBn->BnOffsetY/2;
 
 		// TargetNo Specs
-		$this->TargetNoFont = (($this->RowBn->BnTargetNo & 4) == 4 ? $this->FontFix : (($this->RowBn->BnTargetNo & 2) ==2 ? 'dejavuserif' : $this->FontStd));
+		$this->TargetNoFont = $this->getFontByValue($this->RowBn->BnTargetNo & 6);
 		$this->TargetNoStyle= ($this->RowBn->BnTargetNo & 8 ? 'B' : '').($this->RowBn->BnTargetNo & 16 ? 'I' : '');
 		$this->TargetNoColor= array(base_convert(substr($this->RowBn->BnTnoColor,0,2), 16, 10),base_convert(substr($this->RowBn->BnTnoColor,2,2), 16, 10),base_convert(substr($this->RowBn->BnTnoColor,4,2), 16, 10));
 		$this->TargetNoAlign= (($this->RowBn->BnTargetNo & 96) == 64 ? 'L' : (($this->RowBn->BnTargetNo & 96) == 32 ? 'R' : 'C'));
 
 		// Athlete Specs
-		$this->AthleteFont = (($this->RowBn->BnAthlete & 4) == 4 ? $this->FontFix : (($this->RowBn->BnAthlete & 2) ==2 ? 'dejavuserif' : $this->FontStd));
+		$this->AthleteFont = $this->getFontByValue($this->RowBn->BnAthlete & 6);
 		$this->AthleteStyle= ($this->RowBn->BnAthlete & 8 ? 'B' : '').($this->RowBn->BnAthlete & 16 ? 'I' : '');
 		$this->AthleteColor= array(base_convert(substr($this->RowBn->BnAthColor,0,2), 16, 10),base_convert(substr($this->RowBn->BnAthColor,2,2), 16, 10),base_convert(substr($this->RowBn->BnAthColor,4,2), 16, 10));
 		$this->AthleteAlign= (($this->RowBn->BnAthlete & 96) == 64 ? 'L' : (($this->RowBn->BnAthlete & 96) == 32 ? 'R' : 'C'));
 		if($this->RowBn->BnCapitalFirstName) $this->FirstNameAllCaps=true;
 
 		// Country Specs
-		$this->CountryFont = (($this->RowBn->BnCountry & 4) == 4 ? $this->FontFix : (($this->RowBn->BnCountry & 2) ==2 ? 'dejavuserif' : $this->FontStd));
+		$this->CountryFont = $this->getFontByValue($this->RowBn->BnCountry & 6);
 		$this->CountryStyle= ($this->RowBn->BnCountry & 8 ? 'B' : '').($this->RowBn->BnCountry & 16 ? 'I' : '');
 		$this->CountryColor= array(base_convert(substr($this->RowBn->BnCoColor,0,2), 16, 10),base_convert(substr($this->RowBn->BnCoColor,2,2), 16, 10),base_convert(substr($this->RowBn->BnCoColor,4,2), 16, 10));
 		$this->CountryAlign= (($this->RowBn->BnCountry & 96) == 64 ? 'L' : (($this->RowBn->BnCountry & 96) == 32 ? 'R' : 'C'));
@@ -88,6 +88,24 @@ class BackNoPDF extends IanseoPdf {
 		$this->SetCreator('Software Design by Ianseo');
 		$this->SetTitle('IANSEO - Integrated Result System (release ' . ProgramVersion . ')');
 		$this->SetSubject('BackNo');
+	}
+
+	/**
+	 * Get font name by bitmask value
+	 * @param int $value Font value (0=Arial, 2=Times, 4=Courier, 6=Prompt Thai)
+	 * @return string Font name for TCPDF
+	 */
+	function getFontByValue($value) {
+		switch($value) {
+			case 6:
+				return 'prompt';  // Thai Google Font
+			case 4:
+				return $this->FontFix;  // Courier
+			case 2:
+				return 'dejavuserif';  // Times
+			default:
+				return $this->FontStd;  // Arial/Helvetica
+		}
 	}
 
 	function DrawElements($TargetNo = '', $MyRow = '', $Offset = 0, $BisValue='')
