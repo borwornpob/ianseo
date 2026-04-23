@@ -2,13 +2,14 @@ version: "3.8"
 
 services:
   web:
+    container_name: web-adee
     build:
       context: .
       dockerfile: ./services/apache-web/Dockerfile
     # image:
     #     pj1004/ianseo:php8.2
     ports:
-      - "5678:80"
+      - "5679:80"
     restart: unless-stopped
     env_file:
       - ./services/apache-web/.env
@@ -19,11 +20,12 @@ services:
       - db
 
   db:
+    container_name: db-adee
     image: mariadb:10.5-focal
     volumes:
       - db-data:/var/lib/mysql
     ports:
-      - "3306:3306"
+      - "3307:3306"
     restart: unless-stopped
     env_file:
       - ./.env
