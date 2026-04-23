@@ -1,51 +1,44 @@
-version: '3.8'
+version: "3.8"
 
 services:
+  web:
+    build:
+      context: .
+      dockerfile: ./services/apache-web/Dockerfile
+    # image:
+    #     pj1004/ianseo:php8.2
+    ports:
+      - "5678:80"
+    restart: unless-stopped
+    env_file:
+      - ./services/apache-web/.env
+    networks:
+      ianseo-local:
+      #     ipv4_address: 172.20.0.21
+    depends_on:
+      - db
 
-    web:
-        container_name: web
-        build:
-            context: .
-            dockerfile: ./services/apache-web/Dockerfile
-        # image:
-        #     pj1004/ianseo:php8.2
-        ports:
-            - "5678:80"
-        restart:
-            unless-stopped
-        env_file:
-            - ./services/apache-web/.env
-        networks:
-            ianseo-local:
-            #     ipv4_address: 172.20.0.21
-        depends_on:
-            - db
-
-    db:
-        container_name: db
-        image:
-            mariadb:10.5-focal
-        volumes:
-            - db-data:/var/lib/mysql
-        ports:
-            - "3306:3306"
-        restart:
-            unless-stopped
-        env_file:
-            - ./.env
-        networks:
-            ianseo-local:
-                # ipv4_address: 172.20.0.20
+  db:
+    image: mariadb:10.5-focal
+    volumes:
+      - db-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    networks:
+      ianseo-local:
+        # ipv4_address: 172.20.0.20
 
 volumes:
-    db-data:
+  db-data:
 
 networks:
-
-    ianseo-local:
-        driver: bridge
-        # name: ianseo-local
-        # external: false
-        # ipam:
-        #     config:
-        #         - subnet: 172.20.0.0/24
+  ianseo-local:
+    driver: bridge
+    # name: ianseo-local
+    # external: false
+    # ipam:
+    #     config:
+    #         - subnet: 172.20.0.0/24
